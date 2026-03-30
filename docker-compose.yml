@@ -1,0 +1,30 @@
+services:
+  icarus-server:
+    build: .
+    container_name: icarus
+    restart: unless-stopped
+    ports:
+      - "${jeux1}:17777/udp"
+      - "${jeux1}:17777/tcp"
+      - "${steamQuery}:27015/udp"
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - UPDATE_ON_START=${UPDATE_ON_START}
+      - SESSIONNAME=$SESSIONNAME
+      - JOINPASSWORD=$JOINPASSWORD
+      - MAXPLAYERS=$MAXPLAYERS
+      - SHUTDOWNIFNOTJOINEDFOR=$SHUTDOWNIFNOTJOINEDFOR
+      - SHUTDOWNIFEMPTYFOR=$SHUTDOWNIFEMPTYFOR
+      - ADMINPASSWORD=$ADMINPASSWORD
+      - LOADPROSPECT=$LOADPROSPECT
+      - CREATEPROSPECT=$CREATEPROSPECT
+      - RESUMEPROSPECT=$RESUMEPROSPECT
+      - LASTPROSPECTNAME=$LASTPROSPECTNAME
+      - ALLOWNONADMINSTOLAUNCHPROSPECTS=$ALLOWNONADMINSTOLAUNCHPROSPECTS
+      - ALLOWNONADMINSTODELETEPROSPECTS=$ALLOWNONADMINSTODELETEPROSPECTS
+      - FIBERFOLIAGERESPAWN=$FIBERFOLIAGERESPAWN
+      - LARGESTONESRESPAWN=$LARGESTONESRESPAWN
+    volumes:
+      - ${HOME}/volumes/icarus/filesServer:/home/steam/server_data
+      - ${HOME}/volumes/steamcmd:/home/steam/steamcmd
